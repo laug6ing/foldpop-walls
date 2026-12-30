@@ -52,7 +52,7 @@ function clockText(styleKey=lockStyle){
 }
 setInterval(()=>{if(!document.hidden){
  const time=timeOfDay();
- $$('.glassClock b').forEach(el=>{if(el.textContent!==time)el.textContent=time});
+ $$('.glassClock > b').forEach(el=>{if(el.textContent!==time)el.textContent=time});
  $$('.miniTime').forEach(el=>{if(el.textContent!==time)el.textContent=time})
 }},10000)
 const thumbnail=(w,m)=>imageFor(w,m).replace('assets/','thumbs/');
@@ -65,22 +65,27 @@ function device(w,m,look='plain',video=false,lazy=false,small=false,real=fullUI,
  return `<div class="device shell ${modeKeys[m]}" data-shape="${m}" style="--x:${w.pos[m]}%;--hue:${w.hue}" aria-hidden="true">${housing(m)}<div class="screen${guarded?' fpWmPending':''}">${video?`<video src="${w.video}" autoplay muted playsinline loop></video>`:`<img draggable="false" decoding="async" loading="${lazy?'lazy':'eager'}"${prioAttr} src="${imgSrc}"${rawAttr} alt="">`}${m===0?'<span class="lens"></span>':'<span class="crease"></span>'}${face}</div></div>`
 }
 function panel(w,intro=false){
- const shapeNames=fpIsEn()?(intro?['Folded','Wide','Tall']:['Cover','Wide','Tall']):(intro?['合起','横屏','竖屏']:['外屏','展开横屏','展开竖屏']);
+ const shapeNames=fpIsEn()?(intro?['Folded','Unfolded','Portrait']:['Cover','Wide','Tall']):(intro?['合起外屏','展开横屏','展开竖屏']:['外屏','展开横屏','展开竖屏']);
  const forms=`<div class="choice shapes" role="group" aria-label="${fpT('屏幕形态','Screen form')}">${modes.map((n,i)=>`<button data-mode="${i}" aria-label="${fpModeLabel(i)}" title="${fpModeLabel(i)}">${shapeNames[i]}</button>`).join('')}</div>`;
+ if(intro){
+  return `<div class="demoPanel spotlight fpMinimalHeroStage" style="--glow:${w.hue};--art:url('${w.src}')">
+  <div class="scene"></div>
+  <div class="fpHeroDock">
+   ${forms}
+   <a class="fpHeroCaptionLink" href="#wall-${w.id}" data-tile="${w.id}"><span>${fpIsEn()?fpWorkTitle(w):`《${w.name}》`}</span>${icon('arrow',14)}</a>
+  </div>
+ </div>`;
+ }
  const looks=`<div class="choice looksGroup" role="group" aria-label="${fpT('屏幕内容','Screen overlay')}"><button data-look="plain">${fpT('壁纸','Art')}</button><button data-look="lock">${fpT('锁屏','Lock')}</button><button data-look="apps">${fpT('主屏幕','Home')}</button></div>`;
  const speech=quote(w)?`<button data-do="bubble" class="speech" role="switch" aria-label="${fpT('对白气泡','Speech bubble')}"><span>Aa</span>${fpT('对白气泡','Bubble')}<i></i></button>`:'';
  const fold=`<div class="sliderBar"><button type="button" class="fpFoldPlay" data-do="playFold" title="${fpT('点击演示 3D 折叠开合','Animate 3D fold')}">${icon('fold',15)}<span>${fpT('开合','Fold')}</span></button><input id="fold" type="range" value="100" min="0" max="100" aria-label="${fpT('开合角度','Fold angle')}"></div>`;
- const loupeCue=intro?'':`<div class="fpLoupeCue" aria-hidden="true">${icon('morezoom',14)}<span class="cueDesktop">${fpT('悬停画面看细节','Hover to inspect 5K detail')}</span><span class="cueTouch">${fpT('长按画面看细节','Hold to inspect detail')}</span></div>`;
- return `<div class="demoPanel ${intro?'spotlight':'productPanel'}" style="--glow:${w.hue};--art:url('${w.src}')">
+ const loupeCue=`<div class="fpLoupeCue" aria-hidden="true">${icon('morezoom',14)}<span class="cueDesktop">${fpT('悬停画面看细节','Hover to inspect 5K detail')}</span><span class="cueTouch">${fpT('长按画面看细节','Hold to inspect detail')}</span></div>`;
+ return `<div class="demoPanel productPanel" style="--glow:${w.hue};--art:url('${w.src}')">
  <div class="scene"></div>${loupeCue}
- ${intro?`<a class="featureName" href="#wall-${w.id}" data-tile="${w.id}"><strong>${fpWorkTitle(w)}</strong><span>${fpCatLabel(w.cat)}</span></a>
- <div class="controlRow primaryChoices introPrimary">${forms}${looks}</div>
- <div class="controlRow introSecondary">${speech}${fold}</div>
- <div class="faceOptions introFaceOptions" role="group" aria-label="${fpT('图标与锁屏外观','Icon & lock style')}" hidden></div>`:
- `<div class="controlRow primaryChoices">${forms}${looks}</div>
+ <div class="controlRow primaryChoices">${forms}${looks}</div>
  <div class="controlRow adjustRow">${speech}${fold}<button data-do="zoom" class="closer">${icon('morezoom',18)}${fpT('放大','Zoom')}<span>${fpT('查看','')}</span></button></div>
  <div class="faceOptions" role="group" aria-label="${fpT('图标与锁屏外观','Icon & lock style')}" hidden></div>
- <small class="tip"><span>${fpT('悬停查看细节，滚动调节倍率，点击查看大图','Hover to inspect, scroll to zoom, click for lightbox')}</span><span>${fpT('长按查看细节，轻点查看大图','Hold to inspect detail, tap for full screen')}</span></small>`}</div>`
+ <small class="tip"><span>${fpT('悬停查看细节，滚动调节倍率，点击查看大图','Hover to inspect, scroll to zoom, click for lightbox')}</span><span>${fpT('长按查看细节，轻点查看大图','Hold to inspect detail, tap for full screen')}</span></small></div>`
 }
 function section(title,items,url,label,sub=false){
  if(!items.length)return '';
@@ -99,48 +104,34 @@ function difference(){
 function fpUnfoldStoryHTML(w){
  const isEn=fpIsEn();
  const steps=isEn?[
-  ['01','FILE 01 · 1398 × 2034','Folded Cover, Framed Intimately.','A dedicated vertical composition drawn specifically for single-hand use when closed. Subjects sit naturally below the Lock Screen clock instead of feeling cropped from a wide image.',['Clock-Safe Headroom','Single-Hand Focal Balance']],
-  ['02','FILE 02 · 2670 × 1878','Unfolded Wide, Horizon Unlocked.','As the hinge opens 180°, the hidden world beyond the arch expands across the full inner display. Architecture, faces, and horizon lines stay clear of the central crease.',['Crease-Free Subject Zone','Panoramic Dual-Leaf Continuity']],
-  ['03','FILE 03 · 1878 × 2670','Turned 90° Upright, Exact Same Scale.','Rotate the exact same unfolded display 90° upright for reading or pair it with an iPad. A third tailored vertical canvas gives widgets and your 4-icon Dock effortless breathing room.',['1:1 Physical Open Scale','Widget & 4-Icon Dock Harmony']]
+  ['1398 × 2034','Folded cover, composed on its own.','Drawn specifically for single-hand portrait use rather than cropped from a wide picture, leaving calm headroom for the Lock Screen clock.'],
+  ['2670 × 1878','Unfolded wide, the full horizon opens.','Open the hinge 180° and the hidden world beyond the frame unfolds across the inner display, keeping every focal point clear of the crease.'],
+  ['1878 × 2670','Turned 90° upright, effortless balance.','Rotate the same open screen upright or pair it with an iPad. A dedicated vertical composition gives widgets and the four-icon Dock room to breathe.']
  ]:[
-  ['01','FILE 01 · 外屏 · 1398 × 2034','合起外屏，独立成章。','专为折叠合起态单手握持单独绘制的竖幅框景，绝非从横图生硬裁切。视觉重心自然避让顶部原生锁屏时钟，点亮瞬间视线直达焦点。',['原生锁屏时钟留白','单手握持黄金视点']],
-  ['02','FILE 02 · 展开横屏 · 2670 × 1878','翻开内屏，天地洞开。','随着铰链 180° 展平，原本藏在画框之外的海岸与叙事完整铺满双倍宽屏。人物、建筑与焦点均精准避开中央垂直折痕。',['中缝折痕零割裂','双叶全景光影连贯']],
-  ['03','FILE 03 · 展开竖屏 · 1878 × 2670','同机旋转 90°，从容承托桌面。','将同一块展开大屏原地旋转 90° 竖置阅读，或同步设于 iPad 桌面时，等尺寸的第三幅竖向构图让小组件与四图标 Dock 井然有序。',['与展开横屏 1:1 等尺寸','桌面小组件呼吸留白']]
+  ['外屏 · 1398 × 2034','合起外屏，独立成章。','专为合起态竖屏比例单独绘制，而非从横图生硬裁切。顶部留出从容呼吸感，自然承托原生锁屏时间。'],
+  ['展开横屏 · 2670 × 1878','翻开内屏，天地洞开。','铰链 180° 展平的瞬间，画框之外的海岸与光影完整铺满宽屏，主体视觉重心精准避让中央折痕。'],
+  ['展开竖屏 · 1878 × 2670','旋转竖屏，井然留白。','将同一块展开大屏旋转 90° 竖置阅读，或同步设于 iPad 桌面，第三幅等尺寸竖构图让小组件与四图标 Dock 清爽有序。']
  ];
- const picks=['portal','inkmist','ramen','cat'].map(work).filter(Boolean);
+ const picks=['portal','inkmist','ramen'].map(work).filter(Boolean);
  return `<section class="fpUnfoldStory" id="fpUnfoldStory" style="--storyHue:${w.hue}">
   <div class="fpStoryGrid">
    <div class="fpStoryScrollCol">
-    <div class="fpStoryIntroHead">
-     <span class="fpKicker">${fpT('TRIO ARCHITECTURE · 三屏同源构图系统','TRIO ARCHITECTURE · 3 BESPOKE FILES')}</span>
-     <h2>${fpT('随手往下滑，看同一幅画如何经历三次蜕变。','Scroll down to watch one artwork transform three ways.')}</h2>
-    </div>
     <div class="fpStoryCardList">
-     ${steps.map(([num,spec,heading,body,tags],idx)=>`<article class="fpStoryStepCard${idx===0?' isCurrent':''}" data-story-idx="${idx}">
-      <div class="fpStepTop">
-       <span class="fpStepNum">${num}</span>
-       <span class="fpStorySpecPill">${spec}</span>
-      </div>
-      <h3>${heading}</h3>
+     ${steps.map(([spec,heading,body],idx)=>`<article class="fpStoryStepCard${idx===0?' isCurrent':''}" data-story-idx="${idx}">
+      <span class="fpStoryRatio">${spec}</span>
+      <h2>${heading}</h2>
       <p>${body}</p>
-      <div class="fpStepTags">${tags.map(t=>`<span>${icon('check',13)}${t}</span>`).join('')}</div>
      </article>`).join('')}
     </div>
    </div>
    <div class="fpStoryStickyCol">
     <div class="fpStoryStageBox">
-     <div class="fpStoryStageHead">
-      <div class="fpStoryWorkPills" role="group" aria-label="${fpT('切换演示壁纸','Switch demo artwork')}">
-       ${picks.map(p=>`<button type="button" data-story-work="${p.id}" aria-pressed="${p.id===w.id}"><i style="background:${p.hue}"></i><span>${fpWorkTitle(p)}</span></button>`).join('')}
-      </div>
-     </div>
      <div class="fpStoryAura" aria-hidden="true"></div>
      <div class="fpStoryRig" id="fpStoryRig"></div>
-     <div class="fpStoryStageFoot">
-      <div class="fpStoryStepDots" role="group" aria-label="${fpT('切换三屏阶段','Jump to stage')}">
-       ${[0,1,2].map(i=>`<button type="button" data-story-jump="${i}" aria-pressed="${i===0}"><span>0${i+1}</span><em>${(isEn?FP_MODES_EN:modes)[i]}</em></button>`).join('')}
+     <div class="fpStoryQuietBar">
+      <div class="fpStoryWorkPills" role="group" aria-label="${fpT('切换演示作品','Switch artwork')}">
+       ${picks.map(p=>`<button type="button" data-story-work="${p.id}" aria-pressed="${p.id===w.id}">${fpWorkTitle(p)}</button>`).join('')}
       </div>
-      <a class="fpStoryOpenLink" id="fpStoryOpenLink" href="#wall-${w.id}" data-tile="${w.id}"><span>${isEn?`Open "${fpWorkTitle(w)}"`:`查看《${w.name}》详情`}</span>${icon('arrow',15)}</a>
      </div>
     </div>
    </div>
@@ -294,39 +285,32 @@ function fpMountUnfoldStory(initialWork){
 function showStart(){
  openedAs=1;
  const w=work('portal')||works[0];
- active=w;fpSyncBestIcon(w);detailsMode=0;motion=false;compare=false;overlay='plain';large=false;angle=0;speechOn=Boolean(quote(w));
- const heroBadge=`<div class="fpHeroAtelierBadge"><i></i><span>${fpT('TRIO WALLPAPER ATELIER · 独立三屏数字画廊','BESPOKE TRIO WALLPAPER ATELIER')}</span></div>`;
+ active=w;fpSyncBestIcon(w);detailsMode=0;motion=false;compare=false;overlay='plain';large=false;angle=0;speechOn=false;
  const heroH1=fpIsEn()
-  ?`<h1>Folded Art.<br><em>Unfolded World.</em></h1>`
-  :`<h1>合起是框景，<br>展开<em>见天地</em>。</h1>`;
+  ?`<h1>One artwork.<br>Three native views.</h1>`
+  :`<h1>合起是框景，<br>展开见天地。</h1>`;
  const heroSub=fpIsEn()
-  ?`<p>${works.length} original Trio editions, each hand-composed in 3 native ratios for iPhone Duo, mainstream foldables, and iPhone + iPad desks.</p>`
-  :`<p>${works.length} 款原创三屏独立构图作品，拒绝单张竖图生硬裁切。<br>为 iPhone Duo、大折叠屏与 iPhone + iPad 双持桌面量身定制。</p>`;
- const ratioStrip=`<div class="fpHeroRatioBar" aria-label="${fpT('包含三种原生画幅','3 native aspect ratios included')}">
-  <span>${icon('cover',15)}<b>1398×2034</b><em>${fpT('外屏','Cover')}</em></span>
-  <span>${icon('wide',15)}<b>2670×1878</b><em>${fpT('横屏','Wide')}</em></span>
-  <span>${icon('tall',15)}<b>1878×2670</b><em>${fpT('竖屏','Tall')}</em></span>
- </div>`;
- const factLabels=fpIsEn()
-  ?[[works.length,'Original Triads'],[3,'Bespoke Files'],[series.length,'Curated Volumes'],['5K','Lossless Master']]
-  :[[works.length,'款精选三屏作品'],[3,'套独立重绘母版'],[series.length,'卷策展主题系列'],['5K','超清无损导出']];
- main.innerHTML=`<section class="launch fpArchHero">
- <div class="manifest">${heroBadge}${heroH1}${heroSub}${ratioStrip}
- <div class="startButtons"><a href="#home" class="btn dark">${fpT('探索壁纸库','Explore Collection')} ${icon('arrow',18)}</a><a href="#studio" class="btn light">${fpT('三屏取景工坊','Trio Studio')}</a></div></div>
+  ?`<p>Twenty 5K Trio wallpaper editions composed independently for folded covers, open displays, and iPhone + iPad setups.</p>`
+  :`<p>20 套三屏独立构图 5K 壁纸系列，为折叠屏手机与 iPhone + iPad 双设备量身重绘。</p>`;
+ const featured=['portal','inkmist','prism','celadon','cat','obsidian'].map(work).filter(Boolean);
+ main.innerHTML=`<section class="launch fpMinimalHero">
+ <div class="manifest">${heroH1}${heroSub}
+ <div class="startButtons"><a href="#home" class="btn dark">${fpT('浏览壁纸库','Browse Gallery')}</a><a href="#sets" class="btn light">${fpT('主题系列','Collections')}</a></div></div>
  ${panel(w,true)}</section>
- <div class="facts">${factLabels.map(([a,b])=>`<div><strong>${a}</strong><span>${b}</span></div>`).join('')}</div>
  ${fpUnfoldStoryHTML(w)}
+ <section class="shelf fpHomeSelected">
+  <div class="fpHomeShelfHead">
+   <h2>${fpT('精选三屏作品','Selected Editions')}</h2>
+   <a class="fpCleanLink" href="#home"><span>${fpT(`查看全部 ${works.length} 款`,`All ${works.length} editions`)}</span>${icon('arrow',16)}</a>
+  </div>
+  <div class="grid" data-layout="duo">${featured.map((v,i)=>card(v,i,'duo')).join('')}</div>
+ </section>
  ${fpLifestyleSectionHTML()}
- ${fpDeviceCompatHTML()}
- ${difference()}
- ${section(fpT('光影材质与东方留白','OLED Form & Eastern Minimal'),['inkmist','prism','celadon','obsidian','orbit','basalt'].map(work).filter(Boolean),'#sets',fpT('进入主题策展馆','Enter Curated Monograph'))}
- ${section(fpT('插画叙事与波普对白','Editorial Art & Pop Bubbles'),['cat','ramen','jazz','coffee','cherry','drive'].map(work).filter(Boolean),'#home',fpT('浏览全部 20 款作品','Browse all 20 Trio editions'))}
- <section class="studioPlug"><div><h2>${fpT('用你的照片，做一套专属三屏。','Craft a Trio from your own photo.')}</h2><p>${fpT('分别精调外屏、横屏与竖屏取景并生成三屏机模海报，照片仅在你的设备本地处理。','Frame all three crops and export a showcase poster locally in your browser.')}</p></div><a href="#studio" class="btn dark">${fpT('打开三屏工坊','Open Trio Studio')} ${icon('arrow',18)}</a></section>`;
- const split=$('.splitImage input');
- split.oninput=()=>split.parentNode.style.setProperty('--reveal',split.value+'%');
+ <section class="studioPlug fpCleanPlug"><div><h2>${fpT('用你的照片，裁出专属三屏。','Frame a Trio from your own photo.')}</h2><p>${fpT('分别微调外屏、横屏与竖屏取景，所有处理均在本地浏览器完成。','Adjust cover, wide, and tall crops locally in your browser.')}</p></div><a href="#studio" class="btn light">${fpT('打开三屏工坊','Open Trio Studio')} ${icon('arrow',16)}</a></section>`;
  mountPreview(true);
  fpMountUnfoldStory(w);
- fpEnhanceImageLoading(main)
+ fpEnhanceImageLoading(main);
+ connectShowcase()
 }
 function relatedItems(w){
  const group=series.find(s=>s.slice(2).includes(w.id));
@@ -414,12 +398,14 @@ function showProduct(w){
 function mountPreview(intro){
  const slider=$('#fold'),scene=$('.scene');
  if(!intro){attachLens(scene);const img=new Image();img.src=imageFor(active,2)}
- slider.oninput=()=>{
-  cancelAnimationFrame(turnId);turnId=0;if(compare||motion)return;
-  angle=+slider.value;
-  detailsMode=angle===0?0:openedAs;
-  setAngle();refreshFormat()
- };
+ if(slider){
+  slider.oninput=()=>{
+   cancelAnimationFrame(turnId);turnId=0;if(compare||motion)return;
+   angle=+slider.value;
+   detailsMode=angle===0?0:openedAs;
+   setAngle();refreshFormat()
+  };
+ }
  showMode();
  if(intro&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const first=scene.firstElementChild,prepare=m=>openImg(imageFor(active,m)).then(img=>img.decode?.());
@@ -443,7 +429,8 @@ function updateSpeech(){
 }
 function setAngle(){
  const scene=$('.scene');if(!scene)return;
- $('#fold').value=angle;scene.classList.remove('inspecting');$('.loupe',scene)?.remove();
+ const foldEl=$('#fold');if(foldEl)foldEl.value=angle;
+ scene.classList.remove('inspecting');$('.loupe',scene)?.remove();
  if(compare){
    scene.innerHTML=`<div class="trio">${modes.map((n,i)=>`<button data-mode="${i}" title="${fpT('单独查看','Inspect ')}${fpModeLabel(i)}" aria-label="${fpT('单独查看','Inspect ')}${fpModeLabel(i)}">${device(active,i,overlay)}<span>${fpModeLabel(i)}</span></button>`).join('')}</div>`;
    updateSpeech();fpProtectImages(scene,active);fpEnhanceImageLoading(scene);return
@@ -517,7 +504,7 @@ function refreshFormat(){
  if(single&&!single.disabled)single.textContent=(fpIsEn()?'Download ':'下载')+fpModeLabel(m);
  $$('.shapes button').forEach(el=>el.setAttribute('aria-pressed',!compare&&+el.dataset.mode===m));
  $$('[data-look]').forEach(el=>el.setAttribute('aria-pressed',(motion?'motion':overlay)===el.dataset.look));
- $('#fold').disabled=compare||motion;
+ const foldEl=$('#fold');if(foldEl)foldEl.disabled=compare||motion;
  const foldPlay=$('.fpFoldPlay');if(foldPlay)foldPlay.disabled=compare||motion;
  appearanceButtons();
  if(page==='start')return;

@@ -17,8 +17,7 @@ const glyphs={
 const fpGlyph=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${glyphs[k]}</svg>`;
 
 function topbarUI(locked){
- const carrier=(typeof fpIsEn==='function'&&fpIsEn())?'FoldPop':'中国移动';
- return `<div class="screenTop">${locked?`<strong>${carrier}</strong>`:'<strong class="miniTime">'+timeOfDay()+'</strong>'}
+ return `<div class="screenTop">${locked?'<span aria-hidden="true"></span>':'<strong class="miniTime">'+timeOfDay()+'</strong>'}
  <svg class="signals" viewBox="0 0 72 14" fill="currentColor" aria-hidden="true">
  <rect x="0" y="9" width="3.5" height="4" rx="1"/><rect x="5" y="6.5" width="3.5" height="6.5" rx="1"/><rect x="10" y="4" width="3.5" height="9" rx="1"/><rect x="15" y="1" width="3.5" height="12" rx="1"/>
  <path d="M24 4q9-8 18 0l-1.9 2q-7.1-6-14.2 0zm3 3q6-5 12 0l-2 2q-4-3-8 0zm3 3q3-2.5 6 0l-3 3.2z"/>
@@ -84,8 +83,8 @@ function appearanceButtons(){
  if(isLock){
   const bestL=active?.bestLock||'glass';
   const lockItems=isEn
-   ?[['glass','Glass'],['serif','Serif'],['poster','Poster'],['minimal','Minimal']]
-   :[['glass','液态玻璃'],['serif','高定衬线'],['poster','海报粗黑'],['minimal','极简组件']];
+   ?[['serif','Classic'],['glass','Glass'],['poster','Bold'],['minimal','Minimal']]
+   :[['serif','经典原生'],['glass','液态玻璃'],['poster','紧凑粗体'],['minimal','纤细组件']];
   switcher.innerHTML=lockItems.map(([key,lbl])=>{
    const badge=key===bestL?`<small class="fpBestIconTag">${isEn?'Best':'推荐'}</small>`:'';
    return `<button type="button" data-lock-style="${key}" aria-pressed="${lockStyle===key}" style="--tintSwatch:${hue}"><i class="swatchLock swatchLock-${key}"></i><span>${lbl}</span>${badge}</button>`;

@@ -1244,50 +1244,50 @@ header .topbar .fpLangBtn:hover{
  color:var(--sub);
 }
 
-/* Real Desk Photography Lifestyle Cards */
+/* Real Desk Photography Lifestyle Cards (Clean Editorial Frameless Layout) */
 .fpLifeCard{
  display:flex;
  flex-direction:column;
- border-radius:20px;
- overflow:hidden;
- border:1px solid var(--line);
- background:var(--panel);
- transition:transform .25s ease,border-color .25s ease;
-}
-.fpLifeCard:hover{
- transform:translateY(-3px);
- border-color:color-mix(in srgb,var(--accent) 42%,var(--line));
+ gap:14px;
+ border-radius:0;
+ border:0;
+ background:transparent;
 }
 .fpLifeMedia{
  aspect-ratio:16/10;
+ border-radius:20px;
  overflow:hidden;
- background:var(--dim);
+ background:var(--tray,var(--dim));
 }
 .fpLifeMedia img{
  width:100%;
  height:100%;
  object-fit:cover;
- transition:transform .45s ease;
+ transition:transform .55s cubic-bezier(.22,1,.36,1);
 }
-.fpLifeCard:hover .fpLifeMedia img{transform:scale(1.03)}
+.fpLifeCard:hover .fpLifeMedia img{transform:scale(1.025)}
 .fpLifeMeta{
  display:flex;
  flex-direction:column;
- gap:5px;
- padding:16px 18px 18px;
- flex:1;
+ gap:4px;
+ padding:0 2px;
 }
-.fpLifeMeta strong{font-size:16px;font-weight:650}
-.fpLifeMeta span{font-size:13px;color:var(--sub);line-height:1.5}
+.fpLifeMeta strong{font-size:1rem;font-weight:620;letter-spacing:-.015em;color:var(--ink)}
+.fpLifeMeta span{font-size:.875rem;color:var(--quiet);line-height:1.55}
 .fpLifeMeta em{
- margin-top:8px;
+ margin-top:4px;
  font-style:normal;
- font-size:13px;
- font-weight:600;
- color:var(--accentText);
+ font-size:.85rem;
+ font-weight:560;
+ color:var(--ink);
  display:inline-flex;
  align-items:center;
- gap:5px;
+ gap:4px;
+ transition:gap .2s ease,color .2s ease;
+}
+.fpLifeCard:hover .fpLifeMeta em{
+ color:var(--accentText);
+ gap:7px;
 }
 @media(max-width:860px){
  .fpCompatGrid,.fpLifestyleGrid{
@@ -2299,59 +2299,73 @@ body .cover .onLock .lockKeys{
 body .phoneUI.onLock{
  background:none!important;
 }
+body .phoneUI.onLock .padlock{
+ width:3.3cqw;
+ opacity:.88;
+}
+body .wide .phoneUI.onLock .padlock{
+ width:1.9cqw;
+}
 body .phoneUI.onLock .glassClock{
- top:8.8%;
- gap:.4cqw;
+ top:9.2%;
+ gap:.45cqw;
 }
 body .wide .phoneUI.onLock .glassClock{
- top:8.4%;
+ top:8.6%;
  transform:scale(.56);
  transform-origin:50% 0;
 }
 body .phoneUI.onLock .glassClock small{
- font-size:3.85cqw;
- font-weight:620;
- letter-spacing:.01em;
+ font-size:3.65cqw;
+ font-weight:590;
+ letter-spacing:.005em;
+ opacity:.92;
 }
-/* 1) Liquid Glass (iOS 26) */
+body .phoneUI.onLock .glassClock b{
+ font-variant-numeric:lining-nums tabular-nums;
+ font-feature-settings:"lnum" 1,"tnum" 1;
+}
+/* 1) Liquid Glass (iOS 26 Optical Outline) */
 body .phoneUI.onLock .glassClock.lockStyle-glass b{
- font:740 21.6cqw/.92 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;
+ font:730 21.4cqw/.92 ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;
  letter-spacing:-.042em;
- color:rgba(255,255,255,0.52);
- -webkit-text-stroke:.22cqw rgba(255,255,255,0.92);
- text-shadow:0 .45cqw 1.8cqw rgba(12,15,24,0.24);
+ color:rgba(255,255,255,0.46);
+ -webkit-text-stroke:.2cqw rgba(255,255,255,0.92);
+ text-shadow:0 .42cqw 1.6cqw rgba(12,15,24,0.22);
 }
-/* 2) Editorial Serif (Apple New York / Didot) */
+/* 2) Apple Official Classic Rounded / Soft Frosted (100% Lining Tabular Figures, zero Georgia hanging tails) */
 body .phoneUI.onLock .glassClock.lockStyle-serif b{
- font:600 22.4cqw/.92 Georgia,"New York","Times New Roman",ui-serif,serif;
- letter-spacing:-.025em;
- color:rgba(255,250,242,0.95);
+ font:680 21.6cqw/.92 ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;
+ letter-spacing:-.038em;
+ color:rgba(255,255,255,0.88);
  -webkit-text-stroke:0 transparent;
- text-shadow:0 .38cqw 1.6cqw rgba(15,12,10,0.26);
+ text-shadow:0 .35cqw 1.5cqw rgba(12,14,20,0.22);
 }
-/* 3) Heavy Poster Stencil (Apple Condensed Bold tinted with wallpaper hue) */
+/* 3) Heavy Bold Display (Apple Native Bold Lock Font tinted subtly with wallpaper hue) */
 body .phoneUI.onLock .glassClock.lockStyle-poster b{
- font:860 22.8cqw/.90 -apple-system,BlinkMacSystemFont,"SF Pro Display","Arial Black",sans-serif;
- letter-spacing:-.058em;
- transform:scaleY(1.07);
- color:color-mix(in srgb,var(--lockHue,#fff) 24%,#ffffff);
+ font:830 22.2cqw/.90 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;
+ letter-spacing:-.052em;
+ transform:scaleY(1.04);
+ color:color-mix(in srgb,var(--lockHue,#fff) 20%,#ffffff);
  -webkit-text-stroke:0 transparent;
- text-shadow:0 .42cqw 1.8cqw rgba(12,12,16,0.28);
+ text-shadow:0 .4cqw 1.6cqw rgba(12,12,16,0.24);
 }
 /* 4) Minimal Thin + Native Lock Screen Circular & Inline Widgets */
 body .phoneUI.onLock .glassClock.lockStyle-minimal b{
- font:290 21.2cqw/.94 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;
+ font:300 21.0cqw/.94 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;
  letter-spacing:-.032em;
- color:rgba(255,255,255,0.94);
+ color:rgba(255,255,255,0.92);
  -webkit-text-stroke:0 transparent;
- text-shadow:0 .35cqw 1.4cqw rgba(0,0,0,0.28);
+ text-shadow:0 .32cqw 1.3cqw rgba(0,0,0,0.24);
 }
 .fpLockPills{
  display:flex;
  align-items:center;
  justify-content:center;
- gap:2.2cqw;
- margin-top:2.1cqw;
+ gap:1.9cqw;
+ margin-top:1.4cqw;
+ transform:scale(.92);
+ transform-origin:50% 0;
 }
 .fpLockRing{
  width:9.2cqw;
@@ -2422,10 +2436,10 @@ body .phoneUI.onLock.lockInk-ink :is(.fpLockRing,.fpLockInlineCard){
  color:#181c22;
 }
 body .phoneUI.onLock.lockInk-cream .glassClock small{
- color:#fff5e8;
+ color:rgba(255,250,245,0.92);
 }
 body .phoneUI.onLock.lockInk-cream .glassClock.lockStyle-serif b{
- color:#fff5e6;
+ color:rgba(255,250,244,0.88);
 }
 
 /* Lock Style Switcher Swatches */
@@ -3084,93 +3098,91 @@ body .phoneUI.onLock.lockInk-cream .glassClock.lockStyle-serif b{
 }
 
 
-/* 13. Phase 6: Distinct Brand Identity (Electric Ultramarine + Floating Split-Island Header), 4-Icon Dock, Real-Scroll 1:1 Unfold Theater & Interactive Monograph Volumes */
+/* 13. Phase 6 & 7: Official Apple-Grade Minimalist Design System (Frameless Hero, Unified Translucent Topbar & Pure Typography) */
 
-/* 13.1 Distinct Brand Palette (Replaces Unfold's coral-red with Electric Ultramarine & Slate Titanium) */
 :root,
 :root:not([data-theme=day]){
- --accent:#4c6fff;
- --accentText:#7a95ff;
+ --accent:#2997ff;
+ --accentText:#2997ff;
  --on:#ffffff;
- --page:#0b0c10;
- --panel:#12141b;
- --dim:#191c25;
- --high:#252936;
- --line:rgba(255,255,255,0.09);
+ --page:#0b0b0d;
+ --panel:#141417;
+ --tray:#16161a;
+ --dim:#1c1c21;
+ --high:#26262c;
+ --ink:#f5f5f7;
+ --sub:#a1a1a6;
+ --quiet:#6e6e73;
+ --line:rgba(255,255,255,0.08);
 }
 :root[data-theme=day]{
- --page:#f7f8fc;
+ --page:#fbfbfd;
  --panel:#ffffff;
- --tray:#eef0f6;
- --dim:#eef0f6;
- --high:#e2e5ef;
- --ink:#11131a;
- --sub:#434756;
- --quiet:#686d7e;
- --line:rgba(17,19,26,0.085);
- --rimLine:rgba(17,19,26,0.10);
- --fog:rgba(17,19,26,0.045);
- --accent:#2447f5;
- --accentText:#1e3fe3;
+ --tray:#f5f5f7;
+ --dim:#f2f2f7;
+ --high:#e8e8ed;
+ --ink:#1d1d1f;
+ --sub:#515154;
+ --quiet:#86868b;
+ --line:rgba(29,29,31,0.08);
+ --rimLine:rgba(29,29,31,0.09);
+ --fog:rgba(29,29,31,0.04);
+ --accent:#0066cc;
+ --accentText:#0066cc;
  --on:#ffffff;
- --detailGlass:rgba(17,19,26,0.07);
+ --detailGlass:rgba(29,29,31,0.055);
 }
-.btn.accent:hover,.btn.dark:hover{
- background:#3b5bff;
- color:#ffffff;
+.btn.dark{
+ background:var(--ink);
+ color:var(--page);
+}
+.btn.dark:hover{
+ opacity:.88;
+ background:var(--ink);
+ color:var(--page);
 }
 [data-theme=day] .btn.dark{
- background:#11131a;
+ background:#1d1d1f;
  color:#ffffff;
- box-shadow:0 8px 20px -8px rgba(17,19,26,0.35);
+ box-shadow:none;
 }
 [data-theme=day] .btn.dark:hover{
- background:#2447f5;
+ background:#000000;
  color:#ffffff;
- box-shadow:0 10px 24px -8px rgba(36,71,245,0.45);
+ box-shadow:0 8px 20px -10px rgba(0,0,0,0.28);
 }
 .fpQrSvgWrap span{
- background:#2447f5!important;
+ background:#1d1d1f!important;
 }
 
-/* Bilingual Brand Lockup & Floating Split-Island Architectural Topbar */
+/* Clean Unified Translucent Topbar (Replaces fragmented 3-box header & badge) */
 .fpBrandWord{
  font-style:normal;
- display:inline-flex;
- align-items:center;
- gap:7px;
+ font-weight:700;
+ letter-spacing:-.035em;
 }
-.fpBrandWord b{
- font-weight:800;
- letter-spacing:-.045em;
+body:has(.fpMinimalHero) :is(main,header,footer).wrap{
+ width:min(92%,1240px);
 }
-.fpBrandWord i{
- font-style:normal;
- font-size:11.5px;
- font-weight:650;
- letter-spacing:.04em;
- padding:2px 7px;
- border-radius:6px;
- background:color-mix(in srgb,var(--accent) 12%,var(--dim));
- color:var(--accentText);
- border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);
-}
-:lang(en) .fpBrandWord i{display:none}
 
 @media(min-width:921px){
  body[data-route] header.wrap{
   position:sticky;
   top:12px;
   z-index:60;
-  margin-top:12px;
+  margin-top:14px;
  }
  body header.wrap .topbar,
  [data-theme=day] header .topbar{
-  height:58px!important;
-  padding:0!important;
-  border:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
+  min-block-size:54px;
+  height:54px!important;
+  padding:0 10px 0 20px!important;
+  border-radius:99px!important;
+  border:1px solid var(--line)!important;
+  background:color-mix(in srgb,var(--panel) 80%,transparent)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:0 4px 20px -12px rgba(0,0,0,0.08)!important;
   display:grid!important;
   grid-template-columns:1fr auto 1fr;
   align-items:center;
@@ -3178,295 +3190,338 @@ body .phoneUI.onLock.lockInk-cream .glassClock.lockStyle-serif b{
  }
  body header .topbar .brand{
   justify-self:start;
-  height:46px;
-  padding:0 16px 0 11px;
-  border-radius:14px;
-  background:color-mix(in srgb,var(--panel) 84%,transparent);
-  border:1px solid var(--line);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);
-  backdrop-filter:blur(18px) saturate(160%);
-  box-shadow:0 8px 24px -12px rgba(15,18,28,0.10);
+  font-size:1.22rem!important;
+  gap:9px!important;
+ }
+ body header .topbar .brand img{
+  width:24px!important;
  }
  body header .topbar nav{
   justify-self:center;
   margin:0!important;
-  height:46px;
-  padding:4px;
-  gap:3px!important;
-  border-radius:14px;
-  background:color-mix(in srgb,var(--panel) 84%,transparent);
-  border:1px solid var(--line);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);
-  backdrop-filter:blur(18px) saturate(180%);
-  box-shadow:0 8px 24px -12px rgba(15,18,28,0.10);
+  gap:4px!important;
  }
  body header .topbar nav a{
-  height:36px;
+  min-block-size:34px;
   display:inline-flex;
   align-items:center;
-  padding:0 16px!important;
-  border-radius:10px!important;
-  font-size:13.5px!important;
-  font-weight:550!important;
+  padding:0 15px!important;
+  border-radius:99px!important;
+  font-size:.875rem!important;
+  font-weight:500!important;
   color:var(--sub);
   transition:background .18s,color .18s;
  }
  body header .topbar nav a:hover{
   color:var(--ink);
-  background:var(--fog);
+  background:transparent;
  }
  body header .topbar nav a[aria-current=page]{
-  background:var(--ink)!important;
-  color:var(--page)!important;
-  font-weight:640!important;
+  background:var(--dim)!important;
+  color:var(--ink)!important;
+  font-weight:600!important;
  }
  body header .topbar .tools{
   justify-self:end;
-  height:46px!important;
-  padding:0 7px;
-  gap:4px!important;
-  border-radius:14px;
-  background:color-mix(in srgb,var(--panel) 84%,transparent);
-  border:1px solid var(--line);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);
-  backdrop-filter:blur(18px) saturate(160%);
-  box-shadow:0 8px 24px -12px rgba(15,18,28,0.10);
+  gap:3px!important;
+ }
+ header .topbar .icon{
+  width:34px!important;
+  height:34px!important;
+ }
+ header .topbar .icon svg{
+  width:18px!important;
+ }
+ header .topbar .fpRedeemBtn,
+ header .topbar .fpLangBtn{
+  min-block-size:32px;
+  height:32px;
+  font-size:.78rem;
+  border-color:transparent;
+  background:var(--dim);
  }
 }
 
-/* 13.2 Architectural Hero Upgrades (Distinct from Unfold's plain text hero) */
+/* 13.2 Frameless Apple-Style Hero (Generous Negative Space, Pure Typography, Floating Device) */
 .fpKicker{
  display:inline-flex;
  align-items:center;
  gap:8px;
- font:650 11.5px/1 ui-monospace,"SFMono-Regular",Menlo,monospace;
- letter-spacing:.10em;
+ font:600 .72rem/1 ui-monospace,"SFMono-Regular",Menlo,monospace;
+ letter-spacing:.08em;
  text-transform:uppercase;
- color:var(--accentText);
+ color:var(--quiet);
 }
-.fpHeroAtelierBadge{
- display:inline-flex;
+.fpMinimalHero.launch{
+ grid-template-columns:minmax(0,0.88fr) minmax(0,1.12fr);
+ gap:clamp(32px,4.5vw,68px);
  align-items:center;
- gap:8px;
- padding:6px 12px;
- margin-bottom:18px;
- border-radius:9px;
- background:color-mix(in srgb,var(--accent) 8%,var(--panel));
- border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));
- font:650 11.5px/1 ui-monospace,"SFMono-Regular",Menlo,monospace;
- letter-spacing:.06em;
- color:var(--accentText);
+ padding:clamp(36px,5.5vh,76px) 0 clamp(48px,7vh,88px);
+ min-height:min(82dvh,760px);
 }
-.fpHeroAtelierBadge i{
- width:6px;
- height:6px;
- border-radius:50%;
- background:var(--accent);
- box-shadow:0 0 8px var(--accent);
+.fpMinimalHero .manifest{
+ padding:0;
 }
-.fpArchHero .manifest em{
- background:linear-gradient(125deg,var(--accent),#6d4aff);
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
+.fpMinimalHero .manifest h1{
+ font-size:clamp(2.5rem,1.45rem + 2.9vw,4.25rem);
+ font-weight:700;
+ letter-spacing:-.046em;
+ line-height:1.12;
+ color:var(--ink);
+ text-wrap:balance;
 }
-.fpHeroRatioBar{
- display:flex;
- flex-wrap:wrap;
- gap:8px;
- margin-top:22px;
+:lang(en) .fpMinimalHero .manifest h1{
+ font-size:clamp(2.4rem,1.4rem + 2.7vw,4rem);
+ letter-spacing:-.035em;
+ line-height:1.06;
 }
-.fpHeroRatioBar span{
- display:inline-flex;
- align-items:center;
- gap:6px;
- height:32px;
- padding:0 11px;
- border-radius:9px;
- background:var(--panel);
- border:1px solid var(--line);
- font-size:12px;
+.fpMinimalHero .manifest p{
+ margin-top:clamp(18px,2vw,26px);
+ font-size:clamp(1.02rem,0.94rem + 0.35vw,1.22rem);
+ line-height:1.65;
  color:var(--sub);
+ max-width:30ch;
+ text-wrap:pretty;
 }
-.fpHeroRatioBar span svg{
- color:var(--accentText);
+:lang(en) .fpMinimalHero .manifest p{
+ max-width:38ch;
 }
-.fpHeroRatioBar span b{
- font:600 11.5px/1 ui-monospace,"SFMono-Regular",Menlo,monospace;
+.fpMinimalHero .startButtons{
+ margin-top:clamp(26px,2.8vw,38px);
+ gap:12px;
+}
+.fpMinimalHero .startButtons .btn{
+ min-block-size:46px;
+ height:46px;
+ padding:0 24px;
+ font-size:.9375rem;
+ font-weight:560;
+ border-radius:99px;
+}
+.fpMinimalHero .startButtons .btn.light{
+ background:transparent;
+ border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);
  color:var(--ink);
 }
-.fpHeroRatioBar span em{
- font-style:normal;
- font-size:11.5px;
- color:var(--quiet);
- font-family:inherit;
- letter-spacing:0;
-}
-@media(max-width:740px){
- .fpHeroRatioBar{justify-content:center}
-}
-.fpArchHero .spotlight{
- padding:22px 18px 20px;
- border-radius:28px;
- background:
-  radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 0) 0 0 / 20px 20px,
-  var(--panel);
- border:1px solid var(--line);
- box-shadow:0 24px 60px -28px rgba(17,19,26,0.12);
+.fpMinimalHero .startButtons .btn.light:hover{
+ background:var(--dim);
 }
 
-/* 13.3 Real Natural-Scroll Left Rail + 1:1 Equal-Scale Unfold & Rotate Right Stage */
+/* Frameless Floating Hardware Stage on Hero */
+.fpMinimalHeroStage.spotlight{
+ padding:0;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ box-shadow:none;
+}
+.fpMinimalHeroStage.spotlight:before{
+ inset:16% 18% 22%;
+ opacity:.24;
+ filter:blur(72px);
+}
+.fpMinimalHeroStage.spotlight:after{
+ display:none;
+}
+.fpMinimalHeroStage.spotlight .scene{
+ height:clamp(300px,38vw,470px);
+ --sheet:min(96cqw,132cqh);
+}
+.fpHeroDock{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:14px;
+ margin-top:18px;
+}
+.fpMinimalHeroStage .choice.shapes{
+ padding:3px;
+ background:var(--tray);
+ border:1px solid var(--line);
+ border-radius:99px;
+ font-size:.8125rem;
+}
+.fpMinimalHeroStage .choice.shapes button{
+ min-block-size:32px;
+ height:32px;
+ padding:0 14px;
+ font-size:.8125rem;
+ font-weight:520;
+ color:var(--quiet);
+}
+.fpMinimalHeroStage .choice.shapes button:hover{
+ color:var(--ink);
+}
+.fpMinimalHeroStage .choice.shapes button[aria-pressed=true]{
+ background:var(--panel);
+ color:var(--ink);
+ font-weight:600;
+ box-shadow:0 1px 4px rgba(0,0,0,0.08);
+}
+[data-theme=night] .fpMinimalHeroStage .choice.shapes button[aria-pressed=true]{
+ background:var(--high);
+}
+.fpHeroCaptionLink{
+ display:inline-flex;
+ align-items:center;
+ gap:4px;
+ font-size:.8125rem;
+ font-weight:540;
+ color:var(--quiet);
+ transition:color .18s ease;
+}
+.fpHeroCaptionLink:hover{
+ color:var(--ink);
+}
+@media(max-width:860px){
+ .fpMinimalHero.launch{
+  grid-template-columns:1fr;
+  text-align:center;
+  gap:32px;
+  min-height:auto;
+  padding:24px 0 40px;
+ }
+ .fpMinimalHero .manifest{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+ }
+ .fpMinimalHeroStage.spotlight .scene{
+  height:clamp(250px,66vw,340px);
+ }
+}
+
+/* 13.3 Frameless Editorial Scrollytelling + 1:1 Equal-Scale Unfold & Rotate Stage */
 .fpUnfoldStory{
  height:auto!important;
  background:transparent!important;
  border:0!important;
  border-radius:0!important;
- margin-top:clamp(56px,6vw,96px)!important;
+ margin-top:clamp(48px,7vw,112px)!important;
+ padding-top:clamp(40px,5vw,76px);
+ border-top:1px solid var(--line)!important;
 }
 .fpStoryGrid{
  display:grid;
- grid-template-columns:minmax(310px,0.86fr) minmax(0,1.14fr);
- gap:clamp(28px,4vw,60px);
+ grid-template-columns:minmax(280px,0.78fr) minmax(0,1.22fr);
+ gap:clamp(32px,5vw,76px);
  align-items:start;
 }
 .fpStoryScrollCol{
  display:flex;
  flex-direction:column;
- padding-block:4vh 14vh;
-}
-.fpStoryIntroHead{
- margin-bottom:clamp(28px,4vh,48px);
-}
-.fpStoryIntroHead h2{
- margin-top:12px;
- font-size:clamp(26px,2.5vw,38px);
- font-weight:720;
- letter-spacing:-.038em;
- line-height:1.18;
+ padding-block:12vh 18vh;
 }
 .fpStoryCardList{
  display:flex;
  flex-direction:column;
- gap:clamp(140px,28vh,260px);
- position:relative;
- padding-left:22px;
- border-left:2px solid var(--line);
+ gap:clamp(180px,34vh,300px);
+ padding-left:0;
+ border-left:0;
 }
 .fpStoryStepCard{
  position:relative;
- padding:clamp(22px,2.4vw,32px);
- border-radius:22px;
- background:var(--panel);
- border:1px solid var(--line);
- opacity:.48;
- transform:scale(.985);
- transition:opacity .32s ease,transform .32s ease,border-color .32s ease,box-shadow .32s ease;
+ padding:0;
+ border-radius:0;
+ background:transparent;
+ border:0;
+ box-shadow:none!important;
+ opacity:.24;
+ transition:opacity .4s cubic-bezier(.22,1,.36,1);
 }
 .fpStoryStepCard:before{
- content:'';
- position:absolute;
- left:-29px;
- top:32px;
- width:12px;
- height:12px;
- border-radius:50%;
- background:var(--page);
- border:2.5px solid var(--quiet);
- transition:background .25s,border-color .25s,transform .25s;
+ display:none;
 }
 .fpStoryStepCard.isCurrent{
  opacity:1;
- transform:scale(1);
- border-color:color-mix(in srgb,var(--accent) 42%,var(--line));
- box-shadow:0 20px 48px -24px rgba(17,19,26,0.12);
 }
-.fpStoryStepCard.isCurrent:before{
- background:var(--accent);
- border-color:var(--accent);
- transform:scale(1.2);
+.fpStoryRatio{
+ display:block;
+ font:550 .8125rem/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;
+ font-variant-numeric:lining-nums tabular-nums;
+ letter-spacing:.02em;
+ color:var(--quiet);
 }
-.fpStepTop{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- flex-wrap:wrap;
-}
-.fpStepNum{
- font:750 13px/1 ui-monospace,"SFMono-Regular",Menlo,monospace;
- color:var(--accentText);
- letter-spacing:.06em;
-}
-.fpStoryStepCard h3{
- margin-top:16px;
- font-size:clamp(22px,2vw,30px);
- font-weight:700;
- letter-spacing:-.032em;
- line-height:1.2;
+.fpStoryStepCard h2{
+ margin-top:12px;
+ font-size:clamp(1.65rem,1.2rem + 1.4vw,2.35rem);
+ font-weight:680;
+ letter-spacing:-.036em;
+ line-height:1.18;
+ color:var(--ink);
+ text-wrap:balance;
 }
 .fpStoryStepCard p{
- margin-top:12px;
- font-size:15px;
+ margin-top:14px;
+ font-size:1rem;
  line-height:1.72;
  color:var(--sub);
+ max-width:32ch;
+ text-wrap:pretty;
 }
-.fpStepTags{
- display:flex;
- flex-wrap:wrap;
- gap:8px;
- margin-top:18px;
-}
-.fpStepTags span{
- display:inline-flex;
- align-items:center;
- gap:5px;
- padding:4px 10px;
- border-radius:8px;
- background:var(--dim);
- font-size:12px;
- font-weight:560;
- color:var(--ink);
-}
-.fpStepTags span svg{color:var(--accentText)}
 
-/* Sticky Right Hardware Stage with 1:1 Physical Open Dimensions (--openW x --openH === --openH x --openW) */
+/* Frameless Sticky Right Hardware Stage */
 .fpStoryStickyCol{
  position:sticky;
- top:84px;
+ top:76px;
 }
 .fpStoryStageBox{
  position:relative;
- height:min(84dvh,760px);
- min-height:540px;
- padding:20px 22px;
- border-radius:28px;
- background:
-  radial-gradient(65% 65% at 50% 50%,color-mix(in srgb,var(--storyHue,#e07052) 18%,transparent),transparent 74%),
-  radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 6%,transparent) 1px,transparent 0) 0 0 / 22px 22px,
-  var(--tray,var(--panel));
- border:1px solid var(--line);
+ height:min(80dvh,700px);
+ min-height:500px;
+ padding:12px 0;
+ border-radius:0;
+ background:transparent;
+ border:0;
  display:flex;
  flex-direction:column;
- justify-content:space-between;
+ justify-content:center;
  align-items:center;
- overflow:hidden;
+ gap:26px;
+ overflow:visible;
  container-type:inline-size;
 }
-.fpStoryStageHead,.fpStoryStageFoot{
- width:100%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- flex-wrap:wrap;
+.fpStoryStageBox .fpStoryAura{
+ width:62%;
+ height:62%;
+ opacity:.45;
+ filter:blur(64px);
+}
+.fpStoryQuietBar{
  z-index:3;
 }
-.fpStoryStageHead{
- justify-content:center;
+.fpStoryStageBox .fpStoryWorkPills{
+ display:inline-flex;
+ align-items:center;
+ gap:22px;
 }
-/* Lock exact physical long-side (--openW) & short-side (--openH) so Wide and rotated Tall are 100.0% identical size! */
+.fpStoryStageBox .fpStoryWorkPills button{
+ height:auto;
+ min-block-size:28px;
+ padding:4px 0;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ font-size:.84rem;
+ font-weight:500;
+ color:var(--quiet);
+ border-bottom:1.5px solid transparent;
+ transition:color .2s,border-color .2s;
+}
+.fpStoryStageBox .fpStoryWorkPills button:hover{
+ color:var(--ink);
+}
+.fpStoryStageBox .fpStoryWorkPills button[aria-pressed=true]{
+ background:transparent;
+ color:var(--ink);
+ font-weight:620;
+ border-bottom-color:var(--ink);
+}
+
+/* Lock exact physical long-side (--openW) & short-side (--openH) so Wide and rotated Tall are 100.0% identical size */
 .fpStoryStageBox .fpStoryRig{
- --openW:min(82cqw,53dvh,468px);
+ --openW:min(86cqw,54dvh,490px);
  --openH:calc(var(--openW) * 1178 / 1646);
  position:relative;
  width:var(--openW);
@@ -3495,7 +3550,6 @@ body .phoneUI.onLock.lockInk-cream .glassClock.lockStyle-serif b{
  height:var(--openH);
  transform:translateX(calc(-1 * var(--shift,25%)));
 }
-/* Tall device uses width=--openH and height=--openW: 100% identical physical chassis area as Wide (--openW x --openH)! */
 .fpStoryStageBox .fpStoryTallLayer{
  position:absolute;
  left:50%;
@@ -3513,6 +3567,75 @@ body .phoneUI.onLock.lockInk-cream .glassClock.lockStyle-serif b{
  height:100%!important;
 }
 
+/* Homepage Clean Section Headers & Quiet Footer Plug */
+.fpHomeSelected{
+ margin-top:clamp(56px,7vw,112px);
+ padding-top:clamp(44px,5.5vw,80px);
+ border-top:1px solid var(--line);
+}
+.fpHomeShelfHead{
+ display:flex;
+ align-items:baseline;
+ justify-content:space-between;
+ gap:16px;
+ margin-bottom:clamp(24px,2.6vw,38px);
+}
+.fpHomeShelfHead h2{
+ margin:0!important;
+ font-size:clamp(1.65rem,1.2rem + 1.3vw,2.25rem)!important;
+ font-weight:680!important;
+ letter-spacing:-.035em!important;
+}
+.fpCleanLink{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ font-size:.92rem;
+ font-weight:540;
+ color:var(--sub);
+ transition:color .18s,gap .18s;
+}
+.fpCleanLink:hover{
+ color:var(--ink);
+ gap:8px;
+}
+body:has(.fpMinimalHero) .fpLifestyleSection{
+ margin-top:clamp(64px,7.5vw,120px);
+ padding-top:clamp(44px,5.5vw,80px);
+ border-top:1px solid var(--line);
+}
+body:has(.fpMinimalHero) .fpSectionIntro h2{
+ font-size:clamp(1.65rem,1.2rem + 1.3vw,2.25rem);
+ font-weight:680;
+ letter-spacing:-.035em;
+}
+.fpCleanPlug.studioPlug{
+ margin-top:clamp(64px,7.5vw,116px);
+ padding:clamp(40px,4.5vw,68px) 0 8px;
+ border-top:1px solid var(--line);
+}
+.fpCleanPlug h2{
+ font-size:clamp(1.45rem,1.1rem + 1vw,1.95rem)!important;
+ font-weight:660!important;
+ letter-spacing:-.032em!important;
+}
+.fpCleanPlug p{
+ font-size:.98rem!important;
+ color:var(--sub)!important;
+ margin-top:8px!important;
+}
+.fpCleanPlug .btn.light{
+ min-block-size:44px;
+ height:44px;
+ padding:0 22px;
+ font-size:.9rem;
+ background:transparent;
+ border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);
+}
+.fpCleanPlug .btn.light:hover{
+ background:var(--dim);
+}
+
 @media(max-width:900px){
  .fpStoryGrid{
   grid-template-columns:1fr;
@@ -3525,19 +3648,26 @@ body .phoneUI.onLock.lockInk-cream .glassClock.lockStyle-serif b{
   z-index:8;
  }
  .fpStoryStageBox{
-  height:52dvh;
-  min-height:360px;
-  padding:14px;
-  box-shadow:0 16px 36px -18px rgba(0,0,0,0.18);
+  height:48dvh;
+  min-height:330px;
+  padding:12px;
+  gap:12px;
+  border-radius:22px;
+  background:color-mix(in srgb,var(--page) 92%,transparent);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
  }
  .fpStoryStageBox .fpStoryRig{
-  --openW:min(76cqw,34dvh,300px);
+  --openW:min(76cqw,33dvh,290px);
  }
  .fpStoryScrollCol{
   padding-block:2vh 6vh;
  }
  .fpStoryCardList{
-  gap:32px;
+  gap:36px;
+ }
+ .fpStoryStepCard{
+  opacity:.42;
  }
 }
 

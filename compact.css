@@ -1,0 +1,218 @@
+/* Set dimensions at the layout level: keep artwork and typography crisp at 100%. */
+:root{--max:1352px;--outer:min(89%,var(--max));--content:min(86.5%,1280px)}
+body[data-route=detail]{--pageWidth:var(--content)}
+body[data-route] :is(header,main,footer).wrap,body[data-route] main.wrap:has(>#library){width:var(--outer)}
+body[data-route=detail] :is(header,main,footer).wrap,body[data-route=start] :is(header,main,footer).wrap{width:var(--content)}
+body[data-route] header.wrap{margin-top:12px}
+body header.wrap .topbar{height:54px;padding-left:20px;padding-right:8px;gap:clamp(6px,1vw,18px)}
+body header .topbar .brand{font-size:20px;gap:8px}
+body header .topbar .brand img{width:23px}
+body header .topbar .tools{gap:2px}
+body header .topbar .tools .icon{width:34px;height:36px}
+body header .topbar .tools .icon svg{width:18px;height:18px}
+body header .topbar .tools .studioCta{font-size:14px;height:37px;padding-inline:17px;margin-left:11px}
+@media(min-width:921px){
+ body header .topbar nav{gap:2px}
+ body header .topbar nav a{font-size:14px;line-height:1.24;padding:.67em .95em}
+}
+#library .toolbar{margin:26px 0 16px}
+#library .heading h1,.pagehead h1{font-size:clamp(26px,2.05vw,32px);letter-spacing:-.04em}
+#library .heading{gap:11px}
+#library #count{font-size:13px}
+#library .rail{margin-bottom:18px}
+#library .chips{gap:7px}
+#library .chip{min-height:32px;padding-inline:14px;font-size:14px}
+#library .options{gap:16px}
+#library .views{height:36px}
+#library .views button{height:30px;font-size:14px;padding-inline:12px}
+#library .sort select{font-size:14px}
+.pagehead{padding:30px 0 24px}
+.setgrid{gap:18px}
+.set h2{font-size:clamp(20px,1.9vw,29px)}
+.set p{font-size:14px}
+.guide{max-width:795px}
+.guide h2{font-size:20px;margin-top:28px}
+.guide p{margin-top:10px;line-height:1.8}
+.studio{gap:26px}
+.shelf,.composition{margin-top:clamp(40px,4.35vw,66px)}
+.shelf h2,.composition h2,.studioPlug h2,.delivered h2{font-size:clamp(22px,2.11vw,32px);margin-bottom:clamp(18px,1.65vw,26px)}
+.seeMore{font-size:14px;margin-top:20px}
+.launch{gap:5%;grid-template-columns:44% 51%;padding:clamp(26px,3.2vw,50px) 0 clamp(45px,4vw,62px);min-height:0}
+.launch .manifest{padding-top:0}
+.manifest h1{font-size:clamp(43px,4.48vw,70px)}
+.manifest p,.studioPlug p{font-size:clamp(16px,1.18vw,18px);margin-top:24px;line-height:1.72}
+.startButtons{margin-top:26px;gap:10px}
+.startButtons .btn,.studioPlug .btn{height:42px;font-size:14px;padding:0 1.4em}
+.spotlight .scene{height:clamp(74cqw,62svh,85cqw);--sheet:92cqw;--ph:93cqh}
+.spotlight .featureName{font-size:14px;margin:2.65cqw auto 1.65cqw}
+.spotlight .controlRow{--unit:clamp(13px,2.28cqw,14px)}
+.facts{padding-block:clamp(21px,2.15vw,33px)}
+.facts strong{font-size:clamp(28px,2.42vw,36px)}
+.facts span,.composition a span{font-size:14px}
+.composition a .screen span{margin-top:0}
+.composition h3{font-size:16px;margin-top:1.2em}
+.difference{padding:clamp(34px,4.8vw,70px) 0;margin-top:clamp(38px,4.8vw,70px)}
+.difference h2{font-size:clamp(25px,2.5vw,37px)}
+.difference p{font-size:16px}
+.studioPlug{padding-top:44px;margin-top:55px}
+.studioPlug p{margin-top:10px}
+.product~.shelf,.delivered{margin-inline:0}
+.delivered{margin-top:clamp(40px,4.2vw,64px);padding:clamp(26px,2.95vw,44px) 0}
+.formatList{gap:18px}
+.formatList button{padding:14px;border-radius:15px;gap:14px}
+.formatList img{height:68px}
+.formatList strong{font-size:15px}
+.formatList small,.delivered p{font-size:13px}
+.product .controlRow{--unit:clamp(13px,2.15cqw,14px)}
+.product .adjustRow{--unit:clamp(13px,2.11cqw,14px);gap:1.6cqw}
+.product .controlRow .choice{padding:3px}
+.product .controlRow .choice button{height:2.45em}
+.product .controlRow .speech,.product .controlRow .closer{height:2.82em}
+.product .speech i{font-size:.89em}
+.product .primaryChoices{margin-top:2.45cqw;width:86%}
+.product .faceOptions{margin-top:1.4cqw}
+.product .faceOptions button{font-size:13px}
+.product .tip{margin-top:2.15cqw;font-size:12px}
+.product .sliderBar input{width:18cqw}
+.product .get .btn,.product .get .studioLink,.product .get .collectionOffer,.product .selectBox{height:42px;font-size:14px}
+.product .get .packLink,.product .get .keepButton{font-size:14px}
+.product .get .hint,.product .priceLine span{font-size:13px}
+.product .quickTools{font-size:14px;margin-top:15px;gap:19px}
+.product .get .downloadRow{gap:10px}
+.product .spec .crumb{font-size:14px}
+.product .nameBlock h1{font-size:clamp(38px,3.56vw,54px)}
+.product .nameBlock h1.longName{font-size:clamp(32px,3.03vw,47px)}
+.product .nameBlock .edition{font-size:15px;margin-top:12px}
+.product .spec .desc{font-size:16px;line-height:1.74;margin:21px 0}
+.product .spec blockquote{font-size:17px;padding:14px 17px;border-radius:14px}
+.product .spec .purchase{padding:20px;border-radius:17px;margin-top:20px}
+.product .priceLine strong{font-size:clamp(30px,2.5vw,38px)}
+.product .priceLine{margin-bottom:14px}
+.product .get .keepButton,.product .get .hint{margin-top:15px}
+.product .get .collectionOffer{margin:15px 0 12px}
+.product .get .studioLink{margin-top:12px}
+.product .get .selectBox select{font-size:14px}
+.product .productPanel{background-color:var(--page);border-radius:22px}
+.product .productPanel:before{inset:13% 10% 20%;opacity:.53;filter:blur(clamp(40px,4.6vw,80px)) saturate(.88)}
+@media(min-width:921px){
+ .product{grid-template-columns:minmax(0,54fr) minmax(0,40fr);gap:5.5%;margin:clamp(24px,2.1vw,33px) auto 0;max-width:1240px;align-items:start}
+ .product .productPanel{position:sticky;top:14px;padding:2.9% 2.1% 3%}
+ .product .productPanel .scene{--sheet:min(92cqw,132cqh);--ph:min(95cqh,89cqw);height:clamp(76cqw,calc(95svh - 260px),91cqw)}
+ .product .spec{padding:1.1vw .55vw 0 0}
+ .product .nameBlock{margin-top:clamp(18px,1.55vw,27px)}
+ .product .spec .desc{margin:clamp(18px,1.65vw,25px) 0}
+ .product .primaryChoices{max-width:558px}
+}
+@media(min-width:921px) and (max-width:1150px){
+ :root{--outer:93.5%;--content:92%}
+ body header .topbar nav a{font-size:13px;padding:.67em .79em}
+ body header .topbar .tools .studioCta{font-size:13px;padding-inline:13px;margin-left:4px}
+ body header .topbar .tools .icon{width:30px}
+ .product{gap:4%;grid-template-columns:54fr 42fr}
+ .product .spec{padding:.45vw 0 0}
+ .product .primaryChoices{width:97%}
+ .product .spec .purchase{padding:17px}
+ .product .spec .desc{line-height:1.66}
+ #library .chip{padding-inline:12px}
+}
+@media(min-width:921px) and (max-height:800px){
+ .product{margin-top:20px;max-width:1160px}
+ .product .spec{padding-top:2px}
+ .product .nameBlock{margin-top:14px}
+ .product .spec .desc{margin:15px 0;line-height:1.65}
+ .product .spec .purchase{padding:15px 18px;margin-top:15px}
+ .product .spec blockquote{padding:11px 14px}
+ .product .get .keepButton,.product .get .hint{margin-top:10px}
+ .product .get .collectionOffer{margin-block:12px 9px}
+ .product .quickTools{margin-top:12px}
+ .product .productPanel{padding-block:2%}
+}
+@media(max-width:920px){
+ :root{--outer:92%;--content:92%}
+ .product{max-width:580px;margin:18px auto 0;gap:17px}
+ .product .productPanel .scene{--ph:76cqw;--sheet:89.5cqw;height:81cqw}
+ .product .spec .nameBlock h1{font-size:27px}
+ .product .spec .nameBlock .edition{font-size:14px;margin-top:4px}
+ .product .spec .crumb{top:2px}
+ .product .nextPair button{width:32px;height:32px}
+ .product .spec .purchase{padding:16px;margin-top:14px}
+ .product .priceLine strong{font-size:24px}
+ .product .primaryChoices{width:96%}
+ .product .spec .desc{font-size:15px;line-height:1.72}
+ .product .priceLine{margin-bottom:12px}
+ #library .toolbar{margin:20px 0 13px}
+ #library .chip{font-size:13px;padding-inline:13px}
+ .manifest h1{font-size:5vw}
+ .spotlight .scene{height:84cqw}
+ .manifest p{font-size:15px;margin-top:17px}
+ .startButtons .btn{padding:0 1em}
+ .spotlight .controlRow{--unit:clamp(11px,3.15cqw,14px);gap:1.3cqw}
+}
+@media(max-width:740px){
+ .launch{padding:27px 0 13px;gap:15px}
+ .manifest h1{font-size:clamp(27px,7.2vw,45px)}
+ .manifest p{font-size:14px;line-height:1.55;margin-top:12px}
+ .startButtons{margin-top:15px}
+ .startButtons .btn{height:38px;padding:0 1.3em;font-size:13px}
+ .spotlight .scene{height:78cqw;--sheet:89cqw}
+ .facts{margin-top:15px}
+ .facts strong{font-size:25px}
+ .facts span{font-size:13px}
+ .shelf h2,.composition h2,.studioPlug h2,.delivered h2{font-size:21px}
+ .composition h3{font-size:13px}
+ .composition a>span{font-size:10px}
+ .difference h2{font-size:22px}
+ .difference p{font-size:15px}
+ .formatList{gap:8px}
+ .formatList button{padding:10px 2px;gap:9px}
+ .formatList small{font-size:12px}
+ .formatList img{height:48px}
+}
+@media(max-width:655px){
+ body[data-route] header.wrap{margin-top:8px}
+ body header.wrap .topbar{height:47px;padding:0 6px 0 12px;gap:3px}
+ body header .topbar .tools .icon{width:30px;height:36px}
+ body header .topbar .brand{font-size:17px;gap:6px}
+ body header .topbar .brand img{width:20px}
+ body header .topbar .tools .icon svg{width:17px}
+ body header .topbar .tools .studioCta{height:31px;font-size:12px;padding-inline:11px;margin-left:3px}
+ #library .heading h1{font-size:clamp(19px,5vw,23px)}
+ #library .options{gap:4px}
+ #library .views{height:32px}
+ #library .views button{height:26px;padding:0}
+ #library .chip{min-height:31px;padding-inline:12px}
+ #library .toolbar{margin:15px 0 9px}
+ #library .rail{margin-bottom:13px}
+ #library .sort select{font-size:16px}
+ .pagehead h1{font-size:23px}
+ .product{margin-top:13px;gap:15px}
+ .product .productPanel{padding:3.4% 1.5% 3.2%;border-radius:18px}
+ .product .productPanel .scene{--ph:74cqw;--sheet:89cqw;height:78.2cqw}
+ .product .primaryChoices{width:98.7%;margin-top:3.3cqw;gap:1.2cqw}
+ .product .adjustRow{margin-top:2.3cqw;gap:2.4cqw}
+ .product .controlRow{--unit:clamp(11.6px,3.48cqw,14px)}
+ .product .controlRow .choice{padding:2px}
+ .product .controlRow .choice button{min-height:34px}
+ .product .controlRow .speech,.product .controlRow .closer{height:36px}
+ .product .sliderBar input{width:21cqw}
+ .product .tip{margin-top:2.8cqw}
+ .product .faceOptions{margin-top:1.7cqw}
+ .product .faceOptions button{font-size:12px;min-height:31px}
+ .product .spec .nameBlock h1{font-size:25px}
+ .product .spec .nameBlock .edition{font-size:13px}
+ .product .spec .purchase{padding:14px}
+ .product .get .hint,.product .priceLine span,.product .get .keepButton,.product .get .packLink{font-size:13px}
+ .product .get .keepButton,.product .get .hint{margin-top:12px}
+ .product .get .collectionOffer{margin:12px 0 9px}
+ .product .get .btn,.product .get .studioLink,.product .get .collectionOffer,.product .selectBox{height:40px;font-size:14px}
+}
+@media(max-width:389px){
+ body header .topbar .tools .icon{width:28px}
+ body header .topbar .tools .studioCta{padding-inline:9px}
+ .product .spec .nameBlock h1{font-size:23px}
+ .product .get .btn,.product .get .studioLink,.product .get .collectionOffer{font-size:13px}
+ .product .get .hint,.product .priceLine span{font-size:12px}
+ .product .primaryChoices{width:100%}
+}
+@media(max-width:360px){body header .topbar .tools .studioCta{display:none}.product .controlRow .shapes button{font-size:11px}}
+

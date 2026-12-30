@@ -1,0 +1,91 @@
+.product .primaryChoices{margin-top:3.25cqw}
+.product .scene{--ph:min(96.4cqh,117cqw)}
+@media(min-width:921px) and (min-aspect-ratio:1.51){
+ .product .scene{height:clamp(75cqw,calc(99svh - 19vw),91.8cqw)}
+ .product .productPanel{padding-top:1.6%}
+ .product .primaryChoices{margin-top:2.1cqw}
+}
+@media(min-width:921px) and (min-aspect-ratio:1.61){
+ .product{margin-top:1.7vw}
+ .product .scene{height:clamp(72cqw,calc(99svh - 17.5vw),91.8cqw)}
+}
+@media(max-width:655px){.product .demoPanel .scene{--ph:88.5cqw}}
+/* Display style toggle stays below both control rows so the phone never jumps. */
+.faceOptions{display:flex;align-items:center;gap:4px;margin-top:2.15cqw;position:relative;z-index:3}
+.faceOptions button{font-size:clamp(12px,1.85cqw,18px);display:flex;align-items:center;gap:.52em;padding:.5em .84em;color:var(--quiet);border-radius:42px}
+.faceOptions button[aria-pressed=true]{color:var(--ink);background:var(--detailGlass)}
+.faceOptions button i{width:1.08em;height:1.08em;border-radius:31%;border:1px solid #fff6;box-shadow:inset 0 1px 1px #ffffff61;background:linear-gradient(145deg,#ccc9,#6666)}
+.faceOptions button:last-child i{background:conic-gradient(from .6turn,#49d1fe,#8686e9,#fa64ae,#fe9551,#fbd04e,#65d78a,#49d1fe)}
+.faceOptions.isClock button:last-child i{border-radius:100%;background:linear-gradient(135deg,#fff,#cacbd2)}
+.faceOptions button:hover{color:var(--ink)}
+.product .demoPanel{justify-content:flex-start}
+.product .adjustRow .closer{white-space:nowrap}
+@media(max-width:520px){.faceOptions button{min-height:35px;padding-inline:1.15em}.product .adjustRow{gap:2cqw}}
+/* All percentages below describe the display, never the browser window. */
+.phoneUI,.zoomCanvas{position:absolute;inset:0;container-type:inline-size;color:#fff}
+.phoneUI{pointer-events:none;user-select:none;z-index:3;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",Arial,sans-serif;line-height:1.1;letter-spacing:0}
+.zoomCanvas{width:100%;height:100%}
+.zoomCanvas .phoneUI{border-radius:inherit}
+.zoomImage.artOnly .phoneUI{display:none}
+.magnifyTools button.showOverlay{border-radius:32px;padding:0 11px;margin-left:2px;color:var(--subtle);font-size:13px}
+.phoneUI .swipe{height:.56%;bottom:1.32%;background:#fffd;box-shadow:0 0 .42cqw #0002}
+.phoneUI .glassClock{top:6.95%}
+.phoneUI .glassClock b{font:700 20.55cqw/.94 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em;color:#ffffff48;-webkit-text-stroke:.185cqw #ffffffad;text-shadow:0 0.4cqw .7cqw #32152516;filter:none}
+.phoneUI .glassClock small{font-weight:600;font-size:4.06cqw;letter-spacing:-.024em;color:#fffd}
+.phoneUI .glassClock i{margin-top:1.38cqw;width:16.5cqw;height:7.6cqw;border-radius:1.7cqw;background:#ffffff2c;margin-left:-16.5cqw}
+.phoneUI .glassClock i:before{left:104%}.phoneUI .glassClock i:after{left:154%}
+.wide .phoneUI .glassClock{top:6.3%;transform:scale(.58)}
+.product .scene .ghostgrid,.zoomCanvas .ghostgrid{inset:6.7% 5.5% 6.2%}
+.phoneUI .ghostgrid i{background:#ffffff28;box-shadow:inset 0 .12cqw .12cqw #ffffff16;width:68%;border-radius:25%}
+.phoneUI .ghostgrid i:after{height:5.6%;left:20%;right:20%;top:110%;background:#ffffff80}
+.cover .phoneUI .ghostgrid{inset:9.4% 6% 7%}
+.cover .phoneUI .ghostgrid i{width:71%}
+.wide .phoneUI .ghostgrid{inset:9% 4% 5%}
+.wide .phoneUI .ghostgrid i{width:67%}
+.realUI{background:linear-gradient(#0003,transparent 26%,transparent 78%,#0002)}
+.screenTop{position:absolute;top:2.55%;left:6%;right:6%;height:3.25%;display:flex;justify-content:space-between;align-items:center;color:white;filter:drop-shadow(0 .17cqw .36cqw #0004)}
+.screenTop strong{font-size:3cqw;font-weight:700;letter-spacing:-.02em}
+.signals{width:16.25cqw}
+.cover .screenTop{right:14.3%;top:4%}
+.wide .screenTop{left:4%;right:4%;top:3%}
+.wide .screenTop strong{font-size:1.74cqw}
+.wide .signals{width:9.4cqw}
+.padlock{width:4.5cqw;position:absolute;top:2.66%;left:50%;transform:translateX(-50%);filter:drop-shadow(0 .2cqw .5cqw #0002)}
+.wide .padlock{width:2.4cqw}
+.cover .padlock{top:4%}
+.realUI .glassClock{top:9%}
+.cover .realUI .glassClock{top:11%}
+.wide .realUI .glassClock{top:10.4%}
+.realUI .glassClock b{font-size:21.65cqw;color:#ffffffe8;text-shadow:0 .38cqw 1.8cqw #17070b30;letter-spacing:-.036em}
+.realUI .glassClock small{color:white;font-weight:590}
+.realUI .glassClock i{display:none}
+.lockKeys{position:absolute;inset:auto 6.8% 5.3%;display:flex;justify-content:space-between}
+.lockKeys i{width:11.4cqw;aspect-ratio:1;border-radius:100%;background:#17131755;-webkit-backdrop-filter:blur(.85cqw);backdrop-filter:blur(.85cqw);display:grid;place-items:center;box-shadow:inset 0 .22cqw .25cqw #ffffff80,inset 0 -.14cqw .22cqw #ffffff60,0 .23cqw .38cqw #0001}
+.lockKeys svg{width:55%}
+.wide .lockKeys{inset:auto 4.3% 6.2%}.wide .lockKeys i{width:6.45cqw}
+.iconGrid{position:absolute;inset:9% 4.5% 24.4%;display:grid;grid-template-columns:repeat(5,1fr);justify-items:center;grid-auto-rows:25%}
+.phoneApp{width:100%;position:relative;display:flex;flex-direction:column;align-items:center}
+.appArt{width:66%;aspect-ratio:1;overflow:hidden;border-radius:23.5%;box-shadow:0 .33cqw .63cqw #0002;position:relative}
+.appArt:after{content:'';position:absolute;inset:0;box-shadow:inset 0 .2cqw .24cqw #fffa,inset 0 -.1cqw .26cqw #fff4;border-radius:inherit;pointer-events:none}
+.appArt svg{width:100%;height:100%}
+.phoneApp em{display:block;text-align:center;white-space:nowrap;font-style:normal;font-size:2.58cqw;margin-top:.87cqw;font-weight:570;text-shadow:0 .12cqw .6cqw #100b0bbf,0 .32cqw .9cqw #100b0b99}
+.cover .iconGrid{inset:11.5% 4.5% 20%;grid-template-columns:repeat(4,1fr)}
+.cover .appArt{width:63.5%}
+.cover .phoneApp em{font-size:2.9cqw}
+.wide .iconGrid{inset:9.8% 4% 23%;grid-template-columns:repeat(6,1fr);grid-auto-rows:33.333%}
+.wide .appArt{width:48.5%}
+.wide .phoneApp em{font-size:1.65cqw;margin-top:.58cqw}
+.dockBar{display:flex;align-items:center;justify-content:center;position:absolute;inset:auto 14% 4.2%;border-radius:5.5cqw;padding:2.45cqw .64cqw;background:#eeeeee5c;box-shadow:inset 0 .18cqw .38cqw #fffa,inset 0 -.14cqw .3cqw #fff6,0 .25cqw .5cqw #0001;-webkit-backdrop-filter:blur(2.5cqw) saturate(1.55);backdrop-filter:blur(2.5cqw) saturate(1.55)}
+.dockBar .appArt{width:68%}
+.cover .dockBar{inset:auto 5.6% 4.2%;padding:2.65cqw .5cqw}
+.cover .dockBar .appArt{width:65.5%}
+.wide .dockBar{inset:auto 27.8% 4%;padding:1.4cqw .44cqw;border-radius:3.6cqw}
+.wide .dockBar .appArt{width:68%}
+.pageDots{display:flex;align-items:center;position:absolute;left:50%;bottom:19.5%;transform:translateX(-50%);gap:1.36cqw;filter:drop-shadow(0 .1cqw .4cqw #0003)}
+.pageDots i{background:#fffa;width:1.33cqw;aspect-ratio:1;border-radius:50%}
+.pageDots i:first-child{background:#fff}
+.wide .pageDots{bottom:21.1%;gap:.77cqw}.wide .pageDots i{width:.8cqw}
+@media(prefers-reduced-motion:no-preference){
+ .scene>.device .phoneUI{animation:showPhoneFace .24s ease-out}
+ @keyframes showPhoneFace{from{opacity:0;transform:translateY(.35%)}to{opacity:1;transform:none}}
+}

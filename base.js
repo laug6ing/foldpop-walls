@@ -38,10 +38,14 @@ function icon(key,size=20){return '<svg aria-hidden="true" xmlns="http://www.w3.
 $$('[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon,i.classList.contains('icon')?23:18));
 const modes=['外屏','展开横屏','展开竖屏'],modeKeys=['cover','wide','tall'],sizes=[[1398,2034],[2670,1878],[1878,2670]],bigSizes=[[3519,5120],[5120,3601],[3601,5120]];
 
+// V2 museum-grade fine-art masters (original v1 files preserved untouched on disk).
+const fpV2Masters=new Set(['portal','inkmist','celadon','obsidian','basalt','moonlit','jazz']);
+const fpAssetStem=id=>fpV2Masters.has(id)?id+'-v2':id;
+
 // Each curated Trio set carries its tailored Home icon mode (bestIcon) and native iOS Lock Screen clock style (bestLock + lockInk).
 const mapWork=([id,name,en,cat,cents,tags,a,b,c,hue,bestIcon,bestLock,lockInk,description])=>({
  id,name,en,cat,cents,tags,
- src:'assets/'+id+'.webp',
+ src:'assets/'+fpAssetStem(id)+'.webp',
  pos:[a,b,c],
  hue,
  bestIcon,
@@ -54,7 +58,7 @@ const mapWork=([id,name,en,cat,cents,tags,a,b,c,hue,bestIcon,bestLock,lockInk,de
 // 20 curated Trio works across 5 balanced collections (4 works per collection).
 const works=[
  // 01 旷野视界 · Aerial & Horizon (Lead flagship: portal)
- ['portal','云门见海','Beyond the Arch','旷野视界',990,'建筑 拱门 大海 落日 超现实 暖色 赤陶 蔚蓝 主打',50,56,74,'#e07052','clear','serif','cream','合起手机，赤陶圆拱门内框住一轮海平线金日；展开屏幕，海岸阶梯露台豁然洞开，整片暮蓝星月与碎金大海铺满视野。'],
+ ['portal','云门见海','Beyond the Arch','旷野视界',990,'建筑 拱门 大海 落日 微水泥 洞石 暖色 赤陶 蔚蓝 主打',50,50,50,'#c97b5a','clear','serif','cream','合起手机，赤陶微水泥与洞石圆拱门框住一轮海平线落日；展开屏幕，悬崖无边水镜露台豁然洞开，整片暮蓝海岸与碎金波光铺满视野。'],
  ['orbit','地球晨线','Blue Hour','旷野视界',0,'星球 星空 宇宙 日出 蓝色 地球 太空 黑色 摄影',50,50,50,'#237ce7','clear','glass','light','第一缕晨光越过地球弧线，深邃夜空与亮蓝大气层之间翻涌着细腻云海。'],
  ['basalt','黑滩银浪','Basalt Tide','旷野视界',990,'冰岛 黑沙滩 海浪 航拍 自然 极简 冷调',50,50,50,'#5fa4c7','dark','minimal','light','俯瞰北大西洋银白浪花轻抚玄武岩黑沙滩，冷冽海面与深黑海岸形成天然留白。'],
  ['dunes','日落软糖','Apricot Sun','旷野视界',0,'橙色 沙漠 日出 太阳 极简 暖色 几何',16,50,7,'#ffa044','tinted','poster','cream','一轮杏橘落日悬在柔和起伏的沙丘上方，干净的明暗层次为锁屏时间与桌面图标留出充足呼吸感。'],
@@ -117,7 +121,7 @@ const portraitArt=new Set([
  'portal','coffee','cherry','drive','vinyl','obsidian','basalt','inkmist','celadon','moonlit','jazz',
  'fortune','plant','flowers','book','nails','rabbit','sundae','music'
 ]);
-function imageFor(w,m){return m!==1&&portraitArt.has(w.id)?'assets/'+w.id+'-portrait.webp':w.src}
+function imageFor(w,m){return m!==1&&portraitArt.has(w.id)?'assets/'+fpAssetStem(w.id)+'-portrait.webp':w.src}
 const work=id=>works.find(a=>a.id===id);
 const anyWork=id=>work(id)||archivedWorks.find(a=>a.id===id);
 

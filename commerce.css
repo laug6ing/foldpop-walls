@@ -3242,7 +3242,7 @@ body:has(.fpMinimalHero) :is(main,header,footer).wrap{
  }
 }
 
-/* 13.2 Frameless Apple-Style Hero (Generous Negative Space, Pure Typography, Floating Device) */
+/* 13.2 Apple Bright Dimensional Studio Hero (Studio Cyclorama, Grounded Plinth Shadow, Optical Glass Sheen & Refined Display Type) */
 .fpKicker{
  display:inline-flex;
  align-items:center;
@@ -3252,63 +3252,120 @@ body:has(.fpMinimalHero) :is(main,header,footer).wrap{
  text-transform:uppercase;
  color:var(--quiet);
 }
+body:has(.fpMinimalHero){
+ position:relative;
+ overflow-x:clip;
+}
+[data-theme=day] body:has(.fpMinimalHero),
+:root[data-theme=day]:has(.fpMinimalHero) body{
+ background:#ffffff;
+}
+/* Full-bleed Apple Studio Cyclorama Lighting Backdrop behind Hero */
+.fpStudioBackdrop{
+ position:absolute;
+ inset:0 0 auto 0;
+ height:min(96dvh,880px);
+ pointer-events:none;
+ z-index:0;
+ background:
+  radial-gradient(64% 68% at 68% 46%,rgba(201,123,90,0.085),rgba(120,145,195,0.045) 48%,transparent 76%),
+  linear-gradient(180deg,#ffffff 0%,#f7f8fb 58%,#eef0f5 92%,#ffffff 100%);
+}
+[data-theme=night] .fpStudioBackdrop{
+ background:
+  radial-gradient(60% 65% at 68% 46%,rgba(201,123,90,0.14),transparent 74%),
+  linear-gradient(180deg,#0b0b0e 0%,#121318 66%,#0b0b0d 100%);
+}
 .fpMinimalHero.launch{
- grid-template-columns:minmax(0,0.88fr) minmax(0,1.12fr);
- gap:clamp(32px,4.5vw,68px);
+ position:relative;
+ z-index:1;
+ grid-template-columns:minmax(0,0.84fr) minmax(0,1.16fr);
+ gap:clamp(32px,4.5vw,64px);
  align-items:center;
- padding:clamp(36px,5.5vh,76px) 0 clamp(48px,7vh,88px);
- min-height:min(82dvh,760px);
+ padding:clamp(38px,5.8vh,80px) 0 clamp(54px,7.2vh,96px);
+ min-height:min(83dvh,770px);
 }
 .fpMinimalHero .manifest{
  padding:0;
 }
+.fpStudioLead{
+ display:block;
+ margin-bottom:14px;
+ font-size:.875rem;
+ font-weight:560;
+ letter-spacing:.02em;
+ color:var(--quiet);
+}
 .fpMinimalHero .manifest h1{
- font-size:clamp(2.5rem,1.45rem + 2.9vw,4.25rem);
- font-weight:700;
- letter-spacing:-.046em;
- line-height:1.12;
+ font-size:clamp(2.55rem,1.5rem + 2.85vw,4.2rem);
+ font-weight:620;
+ letter-spacing:-.042em;
+ line-height:1.13;
  color:var(--ink);
  text-wrap:balance;
 }
 :lang(en) .fpMinimalHero .manifest h1{
- font-size:clamp(2.4rem,1.4rem + 2.7vw,4rem);
+ font-size:clamp(2.45rem,1.45rem + 2.65vw,3.95rem);
+ font-weight:640;
  letter-spacing:-.035em;
  line-height:1.06;
 }
 .fpMinimalHero .manifest p{
- margin-top:clamp(18px,2vw,26px);
- font-size:clamp(1.02rem,0.94rem + 0.35vw,1.22rem);
- line-height:1.65;
+ margin-top:clamp(18px,2vw,24px);
+ font-size:clamp(1rem,0.94rem + 0.32vw,1.18rem);
+ line-height:1.68;
+ font-weight:430;
  color:var(--sub);
- max-width:30ch;
+ max-width:29ch;
  text-wrap:pretty;
 }
 :lang(en) .fpMinimalHero .manifest p{
- max-width:38ch;
+ max-width:37ch;
 }
 .fpMinimalHero .startButtons{
- margin-top:clamp(26px,2.8vw,38px);
+ margin-top:clamp(28px,3vw,40px);
  gap:12px;
 }
 .fpMinimalHero .startButtons .btn{
  min-block-size:46px;
  height:46px;
- padding:0 24px;
- font-size:.9375rem;
- font-weight:560;
+ padding:0 25px;
+ font-size:.925rem;
+ font-weight:550;
  border-radius:99px;
+ transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,background .2s ease;
+}
+[data-theme=day] .fpMinimalHero .startButtons .btn.dark{
+ box-shadow:0 10px 24px -10px rgba(20,22,30,0.34),inset 0 1px 0 rgba(255,255,255,0.22);
+}
+[data-theme=day] .fpMinimalHero .startButtons .btn.dark:hover{
+ transform:translateY(-1px);
+ box-shadow:0 14px 28px -10px rgba(20,22,30,0.42),inset 0 1px 0 rgba(255,255,255,0.25);
 }
 .fpMinimalHero .startButtons .btn.light{
- background:transparent;
- border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);
+ background:rgba(255,255,255,0.72);
+ -webkit-backdrop-filter:blur(12px);
+ backdrop-filter:blur(12px);
+ border:1px solid rgba(29,29,31,0.12);
+ box-shadow:0 4px 14px -6px rgba(20,22,30,0.08),inset 0 1px 0 #ffffff;
  color:var(--ink);
 }
+[data-theme=night] .fpMinimalHero .startButtons .btn.light{
+ background:rgba(255,255,255,0.06);
+ border-color:rgba(255,255,255,0.14);
+ box-shadow:none;
+}
 .fpMinimalHero .startButtons .btn.light:hover{
- background:var(--dim);
+ background:#ffffff;
+ transform:translateY(-1px);
+}
+[data-theme=night] .fpMinimalHero .startButtons .btn.light:hover{
+ background:rgba(255,255,255,0.11);
 }
 
-/* Frameless Floating Hardware Stage on Hero */
+/* Dimensional Studio Hardware Stage: Multi-layer Contact Plinth Shadow + Optical Glass Specular Sheen */
 .fpMinimalHeroStage.spotlight{
+ position:relative;
  padding:0;
  border:0;
  border-radius:0;
@@ -3316,36 +3373,77 @@ body:has(.fpMinimalHero) :is(main,header,footer).wrap{
  box-shadow:none;
 }
 .fpMinimalHeroStage.spotlight:before{
- inset:16% 18% 22%;
- opacity:.24;
- filter:blur(72px);
+ inset:14% 14% 20%;
+ opacity:.32;
+ filter:blur(68px) saturate(1.15);
 }
+/* Grounded Studio Table Contact Shadow beneath the floating foldable */
 .fpMinimalHeroStage.spotlight:after{
- display:none;
+ display:block;
+ content:'';
+ position:absolute;
+ left:14%;
+ right:14%;
+ bottom:56px;
+ height:34px;
+ border-radius:50%;
+ background:radial-gradient(50% 50% at 50% 50%,rgba(16,20,32,0.22) 0%,rgba(16,20,32,0.09) 48%,transparent 100%);
+ filter:blur(11px);
+ z-index:-1;
+ pointer-events:none;
+}
+[data-theme=night] .fpMinimalHeroStage.spotlight:after{
+ background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,0.68) 0%,rgba(0,0,0,0.28) 52%,transparent 100%);
 }
 .fpMinimalHeroStage.spotlight .scene{
- height:clamp(300px,38vw,470px);
- --sheet:min(96cqw,132cqh);
+ height:clamp(315px,39.5vw,490px);
+ --sheet:min(97cqw,134cqh);
 }
+/* Realistic Multi-Layer Titanium Elevation & Subtle 132deg Ceramic-Shield Optical Glass Reflection */
+[data-theme=day] :is(.fpMinimalHeroStage,.fpStoryStageBox) .scene > .device,
+[data-theme=day] .fpStoryStageBox .fpStoryTallLayer > .device{
+ filter:drop-shadow(0 4px 8px rgba(15,18,28,0.10)) drop-shadow(0 22px 38px rgba(15,18,28,0.18));
+}
+:is(.fpMinimalHeroStage,.fpStoryStageBox) .device .screen:after{
+ content:'';
+ position:absolute;
+ inset:0;
+ border-radius:inherit;
+ pointer-events:none;
+ z-index:4;
+ background:linear-gradient(132deg,rgba(255,255,255,0.13) 0%,rgba(255,255,255,0.035) 26%,transparent 46%,transparent 82%,rgba(255,255,255,0.03) 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,0.09);
+}
+
 .fpHeroDock{
  display:inline-flex;
  align-items:center;
  justify-content:center;
  flex-wrap:wrap;
- gap:14px;
- margin-top:18px;
+ gap:16px;
+ margin-top:24px;
 }
-.fpMinimalHeroStage .choice.shapes{
- padding:3px;
- background:var(--tray);
- border:1px solid var(--line);
+[data-theme=day] .fpMinimalHeroStage .choice.shapes{
+ padding:3.5px;
+ background:rgba(255,255,255,0.74);
+ -webkit-backdrop-filter:blur(18px) saturate(160%);
+ backdrop-filter:blur(18px) saturate(160%);
+ border:1px solid rgba(29,29,31,0.085);
+ box-shadow:0 8px 24px -10px rgba(16,20,32,0.12),inset 0 1px 0 #ffffff;
+ border-radius:99px;
+ font-size:.8125rem;
+}
+[data-theme=night] .fpMinimalHeroStage .choice.shapes{
+ padding:3.5px;
+ background:rgba(28,28,34,0.78);
+ border:1px solid rgba(255,255,255,0.10);
  border-radius:99px;
  font-size:.8125rem;
 }
 .fpMinimalHeroStage .choice.shapes button{
  min-block-size:32px;
  height:32px;
- padding:0 14px;
+ padding:0 15px;
  font-size:.8125rem;
  font-weight:520;
  color:var(--quiet);
@@ -3353,14 +3451,15 @@ body:has(.fpMinimalHero) :is(main,header,footer).wrap{
 .fpMinimalHeroStage .choice.shapes button:hover{
  color:var(--ink);
 }
-.fpMinimalHeroStage .choice.shapes button[aria-pressed=true]{
- background:var(--panel);
- color:var(--ink);
- font-weight:600;
- box-shadow:0 1px 4px rgba(0,0,0,0.08);
+[data-theme=day] .fpMinimalHeroStage .choice.shapes button[aria-pressed=true]{
+ background:#1d1d1f;
+ color:#ffffff;
+ font-weight:580;
+ box-shadow:0 2px 8px rgba(16,20,32,0.18);
 }
 [data-theme=night] .fpMinimalHeroStage .choice.shapes button[aria-pressed=true]{
- background:var(--high);
+ background:#f5f5f7;
+ color:#111216;
 }
 .fpHeroCaptionLink{
  display:inline-flex;
@@ -3368,11 +3467,12 @@ body:has(.fpMinimalHero) :is(main,header,footer).wrap{
  gap:4px;
  font-size:.8125rem;
  font-weight:540;
- color:var(--quiet);
- transition:color .18s ease;
+ color:var(--sub);
+ transition:color .18s ease,gap .18s ease;
 }
 .fpHeroCaptionLink:hover{
  color:var(--ink);
+ gap:6px;
 }
 @media(max-width:860px){
  .fpMinimalHero.launch{
@@ -3392,15 +3492,32 @@ body:has(.fpMinimalHero) :is(main,header,footer).wrap{
  }
 }
 
-/* 13.3 Frameless Editorial Scrollytelling + 1:1 Equal-Scale Unfold & Rotate Stage */
+/* 13.3 Soft Studio Plinth Scrollytelling Zone (#f4f5f8 Sculpted Plinth Band + Grounded 3D Hardware) */
 .fpUnfoldStory{
  height:auto!important;
- background:transparent!important;
- border:0!important;
- border-radius:0!important;
- margin-top:clamp(48px,7vw,112px)!important;
- padding-top:clamp(40px,5vw,76px);
- border-top:1px solid var(--line)!important;
+ margin-top:clamp(28px,4vw,56px)!important;
+ padding:clamp(44px,5.5vw,84px) clamp(24px,4vw,64px)!important;
+ border-radius:36px!important;
+ background:linear-gradient(180deg,#f4f5f9 0%,#f8f9fc 55%,#f2f4f8 100%)!important;
+ border:1px solid rgba(20,24,36,0.055)!important;
+ box-shadow:inset 0 1px 0 #ffffff,0 24px 60px -36px rgba(16,20,32,0.10)!important;
+}
+[data-theme=night] .fpUnfoldStory{
+ background:linear-gradient(180deg,#131419 0%,#16171d 55%,#111216 100%)!important;
+ border-color:rgba(255,255,255,0.07)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,0.05)!important;
+}
+/* Dimensional Gallery Plinth Tiles in Bright Studio Mode */
+[data-theme=day] .grid[data-layout=duo] .tile{
+ background:radial-gradient(96% 105% at 50% 0%,#ffffff 0%,#f3f4f8 68%,#eaecf2 100%);
+ border:1px solid rgba(20,24,36,0.06);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,0.96),0 10px 26px -16px rgba(16,20,32,0.10);
+}
+[data-theme=day] .tile.duo .device.wide{
+ filter:drop-shadow(0 .9cqw 1.3cqw rgba(14,18,28,0.18)) drop-shadow(0 .25cqw .4cqw rgba(14,18,28,0.10));
+}
+[data-theme=day] .tile.duo .device.cover{
+ filter:drop-shadow(-.65cqw 1.05cqw 1.65cqw rgba(14,18,28,0.26));
 }
 .fpStoryGrid{
  display:grid;

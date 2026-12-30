@@ -286,15 +286,19 @@ function showStart(){
  openedAs=1;
  const w=work('portal')||works[0];
  active=w;fpSyncBestIcon(w);detailsMode=0;motion=false;compare=false;overlay='plain';large=false;angle=0;speechOn=false;
+ const heroLead=fpIsEn()
+  ?`<span class="fpStudioLead">FoldPop Studio</span>`
+  :`<span class="fpStudioLead">折派 · 三屏独立构图系列</span>`;
  const heroH1=fpIsEn()
   ?`<h1>One artwork.<br>Three native views.</h1>`
   :`<h1>合起是框景，<br>展开见天地。</h1>`;
  const heroSub=fpIsEn()
   ?`<p>Twenty 5K Trio wallpaper editions composed independently for folded covers, open displays, and iPhone + iPad setups.</p>`
-  :`<p>20 套三屏独立构图 5K 壁纸系列，为折叠屏手机与 iPhone + iPad 双设备量身重绘。</p>`;
- const featured=['portal','inkmist','prism','celadon','cat','obsidian'].map(work).filter(Boolean);
- main.innerHTML=`<section class="launch fpMinimalHero">
- <div class="manifest">${heroH1}${heroSub}
+  :`<p>20 套三屏独立构图 5K 壁纸，为折叠屏手机与 iPhone + iPad 双设备量身重绘。</p>`;
+ const featured=['portal','inkmist','prism','celadon','obsidian','sunset'].map(work).filter(Boolean);
+ main.innerHTML=`<div class="fpStudioBackdrop" aria-hidden="true"></div>
+ <section class="launch fpMinimalHero">
+ <div class="manifest">${heroLead}${heroH1}${heroSub}
  <div class="startButtons"><a href="#home" class="btn dark">${fpT('浏览壁纸库','Browse Gallery')}</a><a href="#sets" class="btn light">${fpT('主题系列','Collections')}</a></div></div>
  ${panel(w,true)}</section>
  ${fpUnfoldStoryHTML(w)}
